@@ -22,10 +22,12 @@ create table if not exists public.student_records (
   id uuid primary key default gen_random_uuid(),
   student_code text not null unique,
   full_name text not null,
-  education_stage text not null check (education_stage in ('School','College','University')),
+  education_stage text not null check (education_stage in ('School','Secondary','Higher Secondary','College','University','Alumni')),
   class_or_year text not null,
   institution text not null,
   academic_session text,
+  student_email text,
+  contact_number text,
   membership_status text not null default 'Active' check (membership_status in ('Active','Inactive','Alumni')),
   created_by uuid not null references public.profiles(id),
   updated_by uuid not null references public.profiles(id),
@@ -38,10 +40,19 @@ create table if not exists public.student_records (
   constraint valid_college_year check (
     education_stage <> 'College' or class_or_year in ('1st Year','2nd Year','3rd Year','4th Year')
   ),
-  constraint valid_university_year check (
-    education_stage <> 'University' or class_or_year in ('1st Year','2nd Year','3rd Year','4th Year','5th Year','6th Year')
-  )
+  constraint valid_university_year check (education_stage <> 'University' or length(class_or_year) > 0)
 );
+
+
+-- Upgrade path for an existing SSU database: extend education categories and optional contact fields.
+alter table public.student_records drop constraint if exists student_records_education_stage_check;
+alter table public.student_records add constraint student_records_education_stage_check
+  check (education_stage in ('School','Secondary','Higher Secondary','College','University','Alumni'));
+alter table public.student_records add column if not exists student_email text;
+alter table public.student_records add column if not exists contact_number text;
+alter table public.student_records drop constraint if exists valid_school_class;
+alter table public.student_records drop constraint if exists valid_college_year;
+alter table public.student_records drop constraint if exists valid_university_year;
 
 create table if not exists public.executive_access_requests (
   id uuid primary key default gen_random_uuid(),
@@ -236,15 +247,19 @@ drop policy if exists audit_approver_read on public.audit_logs;
 create policy audit_approver_read on public.audit_logs for select to authenticated using (public.is_union_approver());
 
 -- Public dashboard exposes aggregate counts only, never names or individual records.
-create or replace view public.student_public_stats
+-- Recreate the view to support existing installations adding new category columns.
+drop view if exists public.student_public_stats;
+create view public.student_public_stats
 with (security_invoker = false) as
 select
-  count(*)::bigint as total_registered,
-  count(*) filter (where education_stage = 'School')::bigint as school_students,
-  count(*) filter (where education_stage = 'College')::bigint as college_students,
-  count(*) filter (where education_stage = 'University')::bigint as university_students
-from public.student_records
-where membership_status = 'Active';
+  count(*) filter (where membership_status = 'Active')::bigint as total_registered,
+  count(*) filter (where education_stage = 'School' and membership_status = 'Active')::bigint as school_students,
+  count(*) filter (where education_stage = 'Secondary' and membership_status = 'Active')::bigint as secondary_students,
+  count(*) filter (where education_stage = 'Higher Secondary' and membership_status = 'Active')::bigint as higher_secondary_students,
+  count(*) filter (where education_stage = 'College' and membership_status = 'Active')::bigint as college_students,
+  count(*) filter (where education_stage = 'University' and membership_status = 'Active')::bigint as university_students,
+  count(*) filter (where education_stage = 'Alumni' or membership_status = 'Alumni')::bigint as alumni_students
+from public.student_records;
 grant select on public.student_public_stats to anon, authenticated;
 
 -- Important: do not expose the service_role key in browser code. Use Supabase Auth and the anon key only.
