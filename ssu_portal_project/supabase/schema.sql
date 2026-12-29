@@ -173,11 +173,11 @@ begin
   if req.president_approved_by is not null and req.general_secretary_approved_by is not null then
     update public.profiles set
       role = 'executive', is_active = true,
-      can_view_students = coalesce((req.requested_permissions->>'can_view_students')::boolean,false),
-      can_add_students = coalesce((req.requested_permissions->>'can_add_students')::boolean,false),
-      can_edit_students = coalesce((req.requested_permissions->>'can_edit_students')::boolean,false),
-      can_delete_students = coalesce((req.requested_permissions->>'can_delete_students')::boolean,false),
-      can_export_students = coalesce((req.requested_permissions->>'can_export_students')::boolean,false),
+      can_view_students = can_view_students or coalesce((req.requested_permissions->>'can_view_students')::boolean,false),
+      can_add_students = can_add_students or coalesce((req.requested_permissions->>'can_add_students')::boolean,false),
+      can_edit_students = can_edit_students or coalesce((req.requested_permissions->>'can_edit_students')::boolean,false),
+      can_delete_students = can_delete_students or coalesce((req.requested_permissions->>'can_delete_students')::boolean,false),
+      can_export_students = can_export_students or coalesce((req.requested_permissions->>'can_export_students')::boolean,false),
       updated_at = now()
     where id = req.user_id;
     update public.executive_access_requests set status = 'approved' where id = request_id;
