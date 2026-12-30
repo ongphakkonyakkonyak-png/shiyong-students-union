@@ -1,59 +1,88 @@
-# Shiyong Students' Union — Website and Student Records Portal
+# Shiyong Students' Union — Website and Student Portal
 
-This repository contains the SSU public website and the frontend integration plus Supabase/PostgreSQL security foundation for the private student register.
+This project contains the SSU website and a private student-management portal frontend, with a Supabase/PostgreSQL security foundation. It is a development project; it is not yet configured or deployed as a live service.
 
-## Features included
+## Website sections
 
-- Responsive SSU website with About, Students, Values, Notices, Activities and Contact sections.
-- One common student registration form for every education category.
-- Six categories: School, Secondary, Higher Secondary, College, University and Alumni.
-- Automatic class/year/batch grouping. For example, School · Class 6 and School · Class 7 appear as separate expandable lists; College · 1st Year and Alumni · Graduated 2025 are separate groups.
-- Student fields: student ID, full name, category, class/year/batch, institution, academic session, optional email, optional contact number and membership status.
-- Excel (.xlsx/.xls) and CSV import, plus Excel and CSV export. Excel import/export uses SheetJS from a CDN and needs internet access.
-- Excel export includes an All Students worksheet and separate worksheets for each category/class/year/batch group.
-- Aggregate statistics for total registered, School, Secondary, Higher Secondary, College, University and Alumni.
-- President email composer. It opens the user's configured email application using mailto; it does not send mail from the website server.
-- Email/password and Google sign-in UI, password reset, executive access requests and audit-log UI.
+- Home and Shiyong village profile.
+- Konyak heritage, community values, landscape and livelihoods.
+- Student membership information for School, Secondary, Higher Secondary, College, University and Alumni categories.
+- Aggregate student statistics.
+- Official notice board area (currently shows an empty state until verified notices are supplied).
+- Student contribution and community initiative themes.
+- Contact composer for the Students' Union President.
 
-## Repository files
+## Student portal features
 
-- `index.html` — website and student portal frontend.
-- `supabase-config.js` — browser-safe Supabase Project URL, anon/publishable key and President email placeholders.
-- `supabase/schema.sql` — database schema, migration statements, row-level security policies, joint approval function, audit trigger and aggregate statistics view.
+- Email/password and Google sign-in interface, plus password recovery.
+- Student register for members from Class 6 through university, with a separate Alumni category.
+- Student ID, name, education category, class/year/batch, institution, academic session, optional email/contact and membership status.
+- Search and class/year/category grouping.
+- Excel (.xlsx/.xls) and CSV import; Excel and CSV export. Excel support uses SheetJS from a CDN and requires an internet connection. Excel export includes an all-students sheet and separate class/year groups.
+- Aggregate counts for all six education categories.
+- Permission requests for view, add, edit, delete and export.
+- Joint approval by the President and General Secretary.
+- Audit log foundation for student-record changes and access approvals.
 
-## Governance and access rules
+## Project structure
 
-- A user must sign in to access the website.
-- New accounts receive the ordinary student role and cannot read individual student records.
-- The President and General Secretary have full student-record permissions.
-- Executive access requires approval from both the President and General Secretary.
-- Executive record permissions are separate: view, add, edit, delete and export.
-- Signed-in ordinary accounts may see aggregate counts only; individual records remain protected by Supabase row-level security (RLS).
-- The database is the security boundary. Hiding a button in the browser is not sufficient.
+```text
+ssu_portal_project/
+├── index.html
+├── supabase-config.js
+├── README.md
+├── CONTENT_NOTES.md
+├── .gitignore
+├── assets/
+│   ├── README.md
+│   ├── favicon.svg
+│   └── shiyong-hero.svg
+└── supabase/
+    └── schema.sql
+```
 
-## Supabase setup required before the portal can work
+## Local development
 
-1. Create a Supabase project.
-2. In `supabase-config.js`, replace `YOUR_SUPABASE_PROJECT_URL` and `YOUR_SUPABASE_ANON_OR_PUBLISHABLE_KEY` with the Project URL and browser-safe anon/publishable key from Supabase Project Settings → API. Never put the `service_role` key in browser code.
-3. Back up any existing student records before running the updated `supabase/schema.sql`. The script adds the six education categories and contact fields and recreates the aggregate statistics view. Review the SQL and run it in Supabase SQL Editor.
-4. Enable Email and Google providers in Supabase Authentication. Configure Google OAuth in Google Cloud and add the Supabase callback URL. Add local and production website URLs to Supabase Auth URL Configuration.
-5. Create the President and General Secretary accounts through the website. Verify their email addresses if email confirmation is enabled.
-6. In Supabase SQL Editor, bootstrap their profiles with their actual Auth UUIDs (replace both placeholders):
-   ```sql
-   insert into public.profiles (id, full_name, role, is_active)
-   values
-     ('PRESIDENT_AUTH_UUID', 'President', 'president', true),
-     ('GENERAL_SECRETARY_AUTH_UUID', 'General Secretary', 'general_secretary', true)
-   on conflict (id) do update set
-     full_name = excluded.full_name, role = excluded.role, is_active = true;
-   ```
-7. Open the site through a local web server such as VS Code Live Server, not with a `file://` URL.
-8. Test with separate student, President, General Secretary and approved-executive accounts. Confirm the student role cannot query `student_records`.
+1. Open this folder in Visual Studio Code.
+2. Use the VS Code Live Server extension or another local HTTP server. Do not open `index.html` through a `file://` URL.
+3. The public website shell can be reviewed before Supabase is configured. Sign-in and database-backed portal features require a Supabase project.
+4. Configure `supabase-config.js` with the Supabase Project URL and browser-safe anon/publishable key. Add the President's official email only when it has been confirmed.
+5. Never put a Supabase `service_role` key or any private secret in browser-side files.
 
-## Important production limitations
+## Supabase setup (for a later stage)
 
-- This is integration-ready source code, not a deployed/verified production service. Authentication and database functions remain inactive until Supabase configuration and provider setup are completed.
-- The executive request UI currently requests view access. The SQL function applies the exact requested permission set only after both office holders approve. Additional add/edit/delete/export grants need an authorized permission-management workflow before granting those permissions to executives.
-- The President email composer relies on a configured email address and the visitor's email application. True server-side email delivery needs an authenticated email provider integration and server-side secret storage.
-- Before entering real student information, test all RLS policies, review data privacy and retention, configure backups, and test restore procedures.
-- Use HTTPS for production. Never expose the Supabase service-role key.
+1. Create a Supabase project and back up any existing database before changing it.
+2. Review `supabase/schema.sql` carefully before applying it, especially if an existing database has dependent views or policies.
+3. Enable Email and Google providers in Supabase Authentication. Google sign-in requires OAuth credentials and correct redirect URLs.
+4. Create the President and General Secretary accounts. Bootstrap their profiles using their real Supabase Auth UUIDs; do not guess or share those IDs.
+5. Test with separate ordinary-member, President, General Secretary and approved-executive accounts. Confirm database Row Level Security (RLS) denies every unauthorized operation.
+
+Example office-holder bootstrap SQL (replace both UUIDs and names with confirmed details):
+
+```sql
+insert into public.profiles (id, full_name, role, is_active)
+values
+  ('PRESIDENT_AUTH_UUID', 'President', 'president', true),
+  ('GENERAL_SECRETARY_AUTH_UUID', 'General Secretary', 'general_secretary', true)
+on conflict (id) do update set
+  full_name = excluded.full_name,
+  role = excluded.role,
+  is_active = true;
+```
+
+## Important implementation notes
+
+- Student identities and contact information must remain private. Hiding a control in the interface is not a security boundary; RLS must enforce access in the database.
+- The President email form uses `mailto:`. It opens the visitor's configured email application and does not send mail from the website itself.
+- The hero illustration is an original stylised SVG, not a documentary photograph of Shiyong. Replace it only with a photograph the Union has permission to publish.
+- No foundation year, current office-bearer names, official email address, event dates or current notices have been invented. Add those only after the Union confirms them.
+- The historical population, household and literacy figures in the supplied profile need verification against the original Census tables before formal publication.
+- Configure HTTPS, backups, monitoring, privacy/retention rules and restore testing before any production launch.
+
+## Suggested next development tasks
+
+1. Confirm official SSU name styling, logo/emblem and any approved photographs.
+2. Supply current executive names and the official President contact email.
+3. Supply verified notices, programme dates and activity reports.
+4. Review all village-history and census statements with an authorized local source.
+5. Complete backend authorization tests before importing real student records.
