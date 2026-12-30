@@ -1,10 +1,7 @@
 # SSU website content register
 
-This document records which content is ready to publish and which details still require confirmation.
-
-## Details currently included
-
-- Organisation name: Shiyong Students' Union (SSU).
+## Confirmed project details supplied for this website
+- Organisation: Shiyong Students' Union (SSU).
 - Village: Shiyong, a Konyak Naga village.
 - Administrative location: Wakching Circle, Mon District, Nagaland.
 - Postal PIN supplied for the profile: 798622.
@@ -16,21 +13,16 @@ This document records which content is ready to publish and which details still 
 - Membership categories: School, Secondary, Higher Secondary, College, University and Alumni.
 
 ## Historical figures — verify before formal publication
-
-The profile information supplied for the website cites the following 2011 figures:
-
-- Population: 1,417.
-- Households: 282.
-- Literacy rate: 70.14%.
-
-These are historical, user-supplied figures, not independently verified current statistics. Check the relevant original Census tables and confirm the correct village record before relying on them in an official publication.
+The supplied profile cites 2011 figures of population 1,417, 282 households and literacy 70.14%. These are historical, user-supplied figures, not independently verified current statistics. Check the original Census tables and confirm the correct village record before using them in official publications.
 
 ## Details intentionally not fabricated
+The website does not invent the SSU establishment year, current office-bearer names, official email address or telephone number, current membership totals, student identities, upcoming programme dates, completed SSU projects, an official seal or documentary photographs.
 
-The website does not invent or publish the SSU establishment year, current office-bearer names, official email address or telephone number, current membership totals, student identities, upcoming programme dates, completed SSU projects, an official seal or documentary photographs.
+## Executive committee directory
+The website includes a directory layout with proposed role slots for President, Vice President, General Secretary, Assistant General Secretary, Treasurer and Executive Members. These titles and descriptions are generic placeholders for the website structure only. They are not a verified statement of the current committee composition. Obtain the latest approved office-bearer list, exact titles, term dates, biographies and publication-approved photographs from the Union. The SSU constitution and latest approved resolution take precedence.
 
-The notice board therefore displays an empty-state message until approved notices are provided. The hero SVG is an illustration, not a photograph.
+## Visual assets
+The hero illustration is an original stylised SVG, not a documentary photograph of Shiyong. Replace it only with a photograph the Union has permission to publish.
 
 ## Review process
-
-Before publishing a notice, office-holder profile, photograph, event or statistic, confirm the exact wording and permission with the appropriate SSU office holder. Record the source and date of confirmation, and remove expired notices when they are no longer relevant.
+Before publishing a notice, office-holder profile, photograph, event or statistic, confirm the exact wording and permission with the appropriate SSU office holder. Record the source and date of confirmation, and remove expired notices when no longer relevant.
