@@ -9,6 +9,7 @@ This project contains the SSU website and a private student-management portal fr
 - Student membership information for School, Secondary, Higher Secondary, College, University and Alumni categories.
 - Aggregate student statistics.
 - Official notice board area (currently shows an empty state until verified notices are supplied).
+- Executive Committee directory layout with clearly marked unconfirmed role slots; no names or term dates are fabricated.
 - Student contribution and community initiative themes.
 - Contact composer for the Students' Union President.
 
