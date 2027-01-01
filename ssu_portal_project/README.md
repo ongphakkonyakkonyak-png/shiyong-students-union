@@ -51,6 +51,10 @@ ssu_portal_project/
 5. If upgrading an existing database, apply the new gender-column migration statement in `supabase/schema.sql` after reviewing it and backing up the database. Existing records may have `gender` as null until corrected; new registrations require a gender selection.
 6. Never put a Supabase `service_role` key or any private secret in browser-side files.
 
+## Deployment
+
+See [DEPLOYMENT.md](DEPLOYMENT.md) for the complete Supabase setup, secure President/General Secretary bootstrap, local testing checklist, Netlify deployment steps, redirect configuration, backup guidance and launch checks.
+
 ## Supabase setup (for a later stage)
 
 1. Create a Supabase project and back up any existing database before changing it.
