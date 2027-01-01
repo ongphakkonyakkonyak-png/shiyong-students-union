@@ -17,10 +17,10 @@ This project contains the SSU website and a private student-management portal fr
 
 - Email/password and Google sign-in interface, plus password recovery.
 - Student register for members from Class 6 through university, with a separate Alumni category.
-- Student ID, name, education category, class/year/batch, institution, academic session, optional email/contact and membership status.
+- Student ID, name, gender, education category, class/year/batch, institution, academic session, optional email/contact and membership status.
 - Search and class/year/category grouping.
-- Excel (.xlsx/.xls) and CSV import; Excel and CSV export. Excel support uses SheetJS from a CDN and requires an internet connection. Excel export includes an all-students sheet and separate class/year groups.
-- Aggregate counts for all six education categories.
+- Excel (.xlsx/.xls) and CSV import; Excel, CSV and JSON student-record backup export (JSON backup is limited to records the signed-in user is authorized to view). Excel support uses SheetJS from a CDN and requires an internet connection. Excel export includes an all-students sheet and separate class/year groups.
+- Aggregate counts for all six education categories, plus a private totals dashboard grouped by gender, class/year/batch and institution.
 - Permission requests for view, add, edit, delete and export.
 - Joint approval by the President and General Secretary.
 - Audit log foundation for student-record changes and access approvals.
@@ -48,7 +48,8 @@ ssu_portal_project/
 2. Use the VS Code Live Server extension or another local HTTP server. Do not open `index.html` through a `file://` URL.
 3. The public website shell can be reviewed before Supabase is configured. Sign-in and database-backed portal features require a Supabase project.
 4. Configure `supabase-config.js` with the Supabase Project URL and browser-safe anon/publishable key. Add the President's official email only when it has been confirmed.
-5. Never put a Supabase `service_role` key or any private secret in browser-side files.
+5. If upgrading an existing database, apply the new gender-column migration statement in `supabase/schema.sql` after reviewing it and backing up the database. Existing records may have `gender` as null until corrected; new registrations require a gender selection.
+6. Never put a Supabase `service_role` key or any private secret in browser-side files.
 
 ## Supabase setup (for a later stage)
 
