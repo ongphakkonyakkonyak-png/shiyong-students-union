@@ -48,6 +48,7 @@ create table if not exists public.student_records (
 alter table public.student_records drop constraint if exists student_records_education_stage_check;
 alter table public.student_records add constraint student_records_education_stage_check
   check (education_stage in ('School','Secondary','Higher Secondary','College','University','Alumni'));
+alter table public.student_records add column if not exists gender text check (gender in ('Female','Male','Other','Prefer not to say'));
 alter table public.student_records add column if not exists student_email text;
 alter table public.student_records add column if not exists contact_number text;
 alter table public.student_records drop constraint if exists valid_school_class;
